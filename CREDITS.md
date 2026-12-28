@@ -1,3 +1,3 @@
 # Crédits
 
-Projet initial DataCenter Insight — LOUNIS Tassadit et KADI Massilva.
+Projet initial DataCenter Insight — LOUNIS Tassadit .
