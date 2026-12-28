@@ -1,0 +1,2794 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/25/2026 12:14:52 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LOCAL"
+  DTS:CreatorName="LOCAL\user"
+  DTS:DTSID="{890A4017-9B54-48A9-849C-322F366952CA}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="21"
+  DTS:VersionGUID="{82E8DADB-73EC-4BDD-8233-C7032A79CF87}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Baie"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{D7FCC645-492B-4F5F-89AB-A057043AF4D8}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Baie"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Baie\DST_Stg_Baie"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="DST_Stg_Baie"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[Baie]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Baie\DST_Stg_Baie.Connections[OleDbConnection]"
+                  connectionManagerID="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.DataCenter_Staging]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB].Columns[BaieID]"
+                      cachedDataType="i4"
+                      cachedName="BaieID"
+                      externalMetadataColumnId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB].ExternalColumns[BaieID]"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].Columns[BaieID]" />
+                    <inputColumn
+                      refId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB].Columns[Code_Baie]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Code_Baie"
+                      externalMetadataColumnId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Baie]"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].Columns[Code_Baie]" />
+                    <inputColumn
+                      refId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB].Columns[SalleID]"
+                      cachedDataType="i4"
+                      cachedName="SalleID"
+                      externalMetadataColumnId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB].ExternalColumns[SalleID]"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].Columns[SalleID]" />
+                    <inputColumn
+                      refId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB].Columns[Capacite_U]"
+                      cachedDataType="i4"
+                      cachedName="Capacite_U"
+                      externalMetadataColumnId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB].ExternalColumns[Capacite_U]"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].Columns[Capacite_U]" />
+                    <inputColumn
+                      refId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB].Columns[Puissance_Max_kW]"
+                      cachedDataType="numeric"
+                      cachedName="Puissance_Max_kW"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB].ExternalColumns[Puissance_Max_kW]"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].Columns[Puissance_Max_kW]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB].ExternalColumns[BaieID]"
+                      dataType="i4"
+                      name="BaieID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Baie]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Code_Baie" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB].ExternalColumns[SalleID]"
+                      dataType="i4"
+                      name="SalleID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB].ExternalColumns[Capacite_U]"
+                      dataType="i4"
+                      name="Capacite_U" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB].ExternalColumns[Puissance_Max_kW]"
+                      dataType="numeric"
+                      name="Puissance_Max_kW"
+                      precision="5"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Baie\DST_Stg_Baie.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Baie\DST_Stg_Baie.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Baie\DST_Stg_Baie.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Baie\DST_Stg_Baie.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Baie\DST_Stg_Baie.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Baie\SRC_Baie"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="SRC_Baie"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Baie]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Baie\SRC_Baie.Connections[OleDbConnection]"
+                  connectionManagerID="{D5E7B6B2-014C-4130-938E-E067913F8377}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.DataCenter_OLTP]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].Columns[BaieID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].ExternalColumns[BaieID]"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].Columns[BaieID]"
+                      name="BaieID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].Columns[Code_Baie]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Baie]"
+                      length="10"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].Columns[Code_Baie]"
+                      name="Code_Baie"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].Columns[SalleID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].ExternalColumns[SalleID]"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].Columns[SalleID]"
+                      name="SalleID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].Columns[Capacite_U]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].ExternalColumns[Capacite_U]"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].Columns[Capacite_U]"
+                      name="Capacite_U"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].Columns[Puissance_Max_kW]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].ExternalColumns[Puissance_Max_kW]"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].Columns[Puissance_Max_kW]"
+                      name="Puissance_Max_kW"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].ExternalColumns[BaieID]"
+                      dataType="i4"
+                      name="BaieID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Baie]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Code_Baie" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].ExternalColumns[SalleID]"
+                      dataType="i4"
+                      name="SalleID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].ExternalColumns[Capacite_U]"
+                      dataType="i4"
+                      name="Capacite_U" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB].ExternalColumns[Puissance_Max_kW]"
+                      dataType="numeric"
+                      name="Puissance_Max_kW"
+                      precision="5"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie d'erreur de source OLE DB].Columns[BaieID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie d'erreur de source OLE DB].Columns[BaieID]"
+                      name="BaieID" />
+                    <outputColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Baie]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Baie]"
+                      name="Code_Baie" />
+                    <outputColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie d'erreur de source OLE DB].Columns[SalleID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie d'erreur de source OLE DB].Columns[SalleID]"
+                      name="SalleID" />
+                    <outputColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie d'erreur de source OLE DB].Columns[Capacite_U]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie d'erreur de source OLE DB].Columns[Capacite_U]"
+                      name="Capacite_U" />
+                    <outputColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie d'erreur de source OLE DB].Columns[Puissance_Max_kW]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie d'erreur de source OLE DB].Columns[Puissance_Max_kW]"
+                      name="Puissance_Max_kW"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Baie.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT_Baie\DST_Stg_Baie.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT_Baie\SRC_Baie.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Releve"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{A751FAB5-81A8-4819-9E3A-428ED4CC87C0}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Releve"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Releve\DST_Releve"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="DST_Releve"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[Releve]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Releve\DST_Releve.Connections[OleDbConnection]"
+                  connectionManagerID="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.DataCenter_Staging]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].Columns[ReleveID]"
+                      cachedDataType="i8"
+                      cachedName="ReleveID"
+                      externalMetadataColumnId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].ExternalColumns[ReleveID]"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[ReleveID]" />
+                    <inputColumn
+                      refId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].Columns[ServeurID]"
+                      cachedDataType="i4"
+                      cachedName="ServeurID"
+                      externalMetadataColumnId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].ExternalColumns[ServeurID]"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[ServeurID]" />
+                    <inputColumn
+                      refId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].Columns[Date_Heure]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="Date_Heure"
+                      externalMetadataColumnId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Heure]"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[Date_Heure]" />
+                    <inputColumn
+                      refId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].Columns[Charge_CPU]"
+                      cachedDataType="numeric"
+                      cachedName="Charge_CPU"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].ExternalColumns[Charge_CPU]"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[Charge_CPU]" />
+                    <inputColumn
+                      refId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].Columns[Temperature_C]"
+                      cachedDataType="numeric"
+                      cachedName="Temperature_C"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].ExternalColumns[Temperature_C]"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[Temperature_C]" />
+                    <inputColumn
+                      refId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].Columns[Puissance_kW]"
+                      cachedDataType="numeric"
+                      cachedName="Puissance_kW"
+                      cachedPrecision="6"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].ExternalColumns[Puissance_kW]"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[Puissance_kW]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].ExternalColumns[ReleveID]"
+                      dataType="i8"
+                      name="ReleveID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].ExternalColumns[ServeurID]"
+                      dataType="i4"
+                      name="ServeurID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Heure]"
+                      dataType="dbTimeStamp2"
+                      name="Date_Heure" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].ExternalColumns[Charge_CPU]"
+                      dataType="numeric"
+                      name="Charge_CPU"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].ExternalColumns[Temperature_C]"
+                      dataType="numeric"
+                      name="Temperature_C"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB].ExternalColumns[Puissance_kW]"
+                      dataType="numeric"
+                      name="Puissance_kW"
+                      precision="6"
+                      scale="3" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Releve\DST_Releve.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Releve\DST_Releve.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Releve\DST_Releve.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Releve\DST_Releve.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Releve\DST_Releve.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Releve\SRC_Releve"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="SRC_Releve"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Releve]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Releve\SRC_Releve.Connections[OleDbConnection]"
+                  connectionManagerID="{D5E7B6B2-014C-4130-938E-E067913F8377}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.DataCenter_OLTP]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[ReleveID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].ExternalColumns[ReleveID]"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[ReleveID]"
+                      name="ReleveID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[ServeurID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].ExternalColumns[ServeurID]"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[ServeurID]"
+                      name="ServeurID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[Date_Heure]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].ExternalColumns[Date_Heure]"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[Date_Heure]"
+                      name="Date_Heure"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[Charge_CPU]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].ExternalColumns[Charge_CPU]"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[Charge_CPU]"
+                      name="Charge_CPU"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[Temperature_C]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].ExternalColumns[Temperature_C]"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[Temperature_C]"
+                      name="Temperature_C"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[Puissance_kW]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].ExternalColumns[Puissance_kW]"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].Columns[Puissance_kW]"
+                      name="Puissance_kW"
+                      precision="6"
+                      scale="3"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].ExternalColumns[ReleveID]"
+                      dataType="i8"
+                      name="ReleveID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].ExternalColumns[ServeurID]"
+                      dataType="i4"
+                      name="ServeurID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].ExternalColumns[Date_Heure]"
+                      dataType="dbTimeStamp2"
+                      name="Date_Heure" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].ExternalColumns[Charge_CPU]"
+                      dataType="numeric"
+                      name="Charge_CPU"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].ExternalColumns[Temperature_C]"
+                      dataType="numeric"
+                      name="Temperature_C"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB].ExternalColumns[Puissance_kW]"
+                      dataType="numeric"
+                      name="Puissance_kW"
+                      precision="6"
+                      scale="3" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[ReleveID]"
+                      dataType="i8"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[ReleveID]"
+                      name="ReleveID" />
+                    <outputColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[ServeurID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[ServeurID]"
+                      name="ServeurID" />
+                    <outputColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[Date_Heure]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[Date_Heure]"
+                      name="Date_Heure" />
+                    <outputColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[Charge_CPU]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[Charge_CPU]"
+                      name="Charge_CPU"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[Temperature_C]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[Temperature_C]"
+                      name="Temperature_C"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[Puissance_kW]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[Puissance_kW]"
+                      name="Puissance_kW"
+                      precision="6"
+                      scale="3" />
+                    <outputColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Releve.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT_Releve\DST_Releve.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT_Releve\SRC_Releve.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Salle"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{C7BBA012-FBC0-4ACA-A0BD-BAA7454D310F}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Salle"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Salle\DST_Stg_Salle"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="DST_Stg_Salle"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[Salle]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Salle\DST_Stg_Salle.Connections[OleDbConnection]"
+                  connectionManagerID="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.DataCenter_Staging]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].Columns[SalleID]"
+                      cachedDataType="i4"
+                      cachedName="SalleID"
+                      externalMetadataColumnId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].ExternalColumns[SalleID]"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[SalleID]" />
+                    <inputColumn
+                      refId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].Columns[Code_Salle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="7"
+                      cachedName="Code_Salle"
+                      externalMetadataColumnId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Salle]"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[Code_Salle]" />
+                    <inputColumn
+                      refId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].Columns[Nom_Salle]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Nom_Salle"
+                      externalMetadataColumnId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Salle]"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[Nom_Salle]" />
+                    <inputColumn
+                      refId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].Columns[SiteID]"
+                      cachedDataType="i4"
+                      cachedName="SiteID"
+                      externalMetadataColumnId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].ExternalColumns[SiteID]"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[SiteID]" />
+                    <inputColumn
+                      refId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].Columns[Surface_m2]"
+                      cachedDataType="i4"
+                      cachedName="Surface_m2"
+                      externalMetadataColumnId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].ExternalColumns[Surface_m2]"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[Surface_m2]" />
+                    <inputColumn
+                      refId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].Columns[Type_Refroidissement]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Type_Refroidissement"
+                      externalMetadataColumnId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].ExternalColumns[Type_Refroidissement]"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[Type_Refroidissement]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].ExternalColumns[SalleID]"
+                      dataType="i4"
+                      name="SalleID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Salle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="Code_Salle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Salle]"
+                      dataType="wstr"
+                      length="50"
+                      name="Nom_Salle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].ExternalColumns[SiteID]"
+                      dataType="i4"
+                      name="SiteID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].ExternalColumns[Surface_m2]"
+                      dataType="i4"
+                      name="Surface_m2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB].ExternalColumns[Type_Refroidissement]"
+                      dataType="wstr"
+                      length="30"
+                      name="Type_Refroidissement" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Salle\DST_Stg_Salle.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Salle\DST_Stg_Salle.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Salle\DST_Stg_Salle.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Salle\DST_Stg_Salle.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Salle\DST_Stg_Salle.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Salle\SRC_Salle"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="SRC_Salle"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Salle]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Salle\SRC_Salle.Connections[OleDbConnection]"
+                  connectionManagerID="{D5E7B6B2-014C-4130-938E-E067913F8377}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.DataCenter_OLTP]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[SalleID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].ExternalColumns[SalleID]"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[SalleID]"
+                      name="SalleID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[Code_Salle]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Salle]"
+                      length="7"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[Code_Salle]"
+                      name="Code_Salle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[Nom_Salle]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Salle]"
+                      length="50"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[Nom_Salle]"
+                      name="Nom_Salle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[SiteID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].ExternalColumns[SiteID]"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[SiteID]"
+                      name="SiteID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[Surface_m2]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].ExternalColumns[Surface_m2]"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[Surface_m2]"
+                      name="Surface_m2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[Type_Refroidissement]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].ExternalColumns[Type_Refroidissement]"
+                      length="30"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].Columns[Type_Refroidissement]"
+                      name="Type_Refroidissement"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].ExternalColumns[SalleID]"
+                      dataType="i4"
+                      name="SalleID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Salle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="Code_Salle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Salle]"
+                      dataType="wstr"
+                      length="50"
+                      name="Nom_Salle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].ExternalColumns[SiteID]"
+                      dataType="i4"
+                      name="SiteID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].ExternalColumns[Surface_m2]"
+                      dataType="i4"
+                      name="Surface_m2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB].ExternalColumns[Type_Refroidissement]"
+                      dataType="wstr"
+                      length="30"
+                      name="Type_Refroidissement" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[SalleID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[SalleID]"
+                      name="SalleID" />
+                    <outputColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Salle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Salle]"
+                      name="Code_Salle" />
+                    <outputColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Salle]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Salle]"
+                      name="Nom_Salle" />
+                    <outputColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[SiteID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[SiteID]"
+                      name="SiteID" />
+                    <outputColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[Surface_m2]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[Surface_m2]"
+                      name="Surface_m2" />
+                    <outputColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[Type_Refroidissement]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[Type_Refroidissement]"
+                      name="Type_Refroidissement" />
+                    <outputColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Salle.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT_Salle\DST_Stg_Salle.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT_Salle\SRC_Salle.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Serveur"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{6B9B2020-1F3F-4095-94C2-31FBE7B02C2C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Serveur"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Serveur\DST_Stg_Serveur"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="DST_Stg_Serveur"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[Serveur]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Serveur\DST_Stg_Serveur.Connections[OleDbConnection]"
+                  connectionManagerID="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.DataCenter_Staging]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].Columns[ServeurID]"
+                      cachedDataType="i4"
+                      cachedName="ServeurID"
+                      externalMetadataColumnId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[ServeurID]"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[ServeurID]" />
+                    <inputColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].Columns[Code_Serveur]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Code_Serveur"
+                      externalMetadataColumnId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Serveur]"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Code_Serveur]" />
+                    <inputColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].Columns[BaieID]"
+                      cachedDataType="i4"
+                      cachedName="BaieID"
+                      externalMetadataColumnId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[BaieID]"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[BaieID]" />
+                    <inputColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].Columns[Seuil_Temp_C]"
+                      cachedDataType="numeric"
+                      cachedName="Seuil_Temp_C"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[Seuil_Temp_C]"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Seuil_Temp_C]" />
+                    <inputColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].Columns[Seuil_CPU]"
+                      cachedDataType="numeric"
+                      cachedName="Seuil_CPU"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[Seuil_CPU]"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Seuil_CPU]" />
+                    <inputColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].Columns[Modele]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Modele"
+                      externalMetadataColumnId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[Modele]"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Modele]" />
+                    <inputColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].Columns[Role_Serveur]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Role_Serveur"
+                      externalMetadataColumnId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[Role_Serveur]"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Role_Serveur]" />
+                    <inputColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].Columns[Nb_Coeurs]"
+                      cachedDataType="i4"
+                      cachedName="Nb_Coeurs"
+                      externalMetadataColumnId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Coeurs]"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Nb_Coeurs]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[ServeurID]"
+                      dataType="i4"
+                      name="ServeurID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Serveur]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Code_Serveur" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[BaieID]"
+                      dataType="i4"
+                      name="BaieID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[Seuil_Temp_C]"
+                      dataType="numeric"
+                      name="Seuil_Temp_C"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[Seuil_CPU]"
+                      dataType="numeric"
+                      name="Seuil_CPU"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[Modele]"
+                      dataType="wstr"
+                      length="50"
+                      name="Modele" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[Role_Serveur]"
+                      dataType="wstr"
+                      length="30"
+                      name="Role_Serveur" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Coeurs]"
+                      dataType="i4"
+                      name="Nb_Coeurs" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Serveur\DST_Stg_Serveur.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Serveur\DST_Stg_Serveur.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\DST_Stg_Serveur.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Serveur\DST_Stg_Serveur.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Serveur\SRC_Serveur"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="SRC_Serveur"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Serveur]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Serveur\SRC_Serveur.Connections[OleDbConnection]"
+                  connectionManagerID="{D5E7B6B2-014C-4130-938E-E067913F8377}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.DataCenter_OLTP]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[ServeurID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[ServeurID]"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[ServeurID]"
+                      name="ServeurID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Code_Serveur]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Serveur]"
+                      length="10"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Code_Serveur]"
+                      name="Code_Serveur"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[BaieID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[BaieID]"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[BaieID]"
+                      name="BaieID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Seuil_Temp_C]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[Seuil_Temp_C]"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Seuil_Temp_C]"
+                      name="Seuil_Temp_C"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Seuil_CPU]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[Seuil_CPU]"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Seuil_CPU]"
+                      name="Seuil_CPU"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Modele]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[Modele]"
+                      length="50"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Modele]"
+                      name="Modele"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Role_Serveur]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[Role_Serveur]"
+                      length="30"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Role_Serveur]"
+                      name="Role_Serveur"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Nb_Coeurs]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[Nb_Coeurs]"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].Columns[Nb_Coeurs]"
+                      name="Nb_Coeurs"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[ServeurID]"
+                      dataType="i4"
+                      name="ServeurID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Serveur]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Code_Serveur" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[BaieID]"
+                      dataType="i4"
+                      name="BaieID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[Seuil_Temp_C]"
+                      dataType="numeric"
+                      name="Seuil_Temp_C"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[Seuil_CPU]"
+                      dataType="numeric"
+                      name="Seuil_CPU"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[Modele]"
+                      dataType="wstr"
+                      length="50"
+                      name="Modele" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[Role_Serveur]"
+                      dataType="wstr"
+                      length="30"
+                      name="Role_Serveur" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB].ExternalColumns[Nb_Coeurs]"
+                      dataType="i4"
+                      name="Nb_Coeurs" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[ServeurID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[ServeurID]"
+                      name="ServeurID" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Serveur]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Serveur]"
+                      name="Code_Serveur" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[BaieID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[BaieID]"
+                      name="BaieID" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[Seuil_Temp_C]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[Seuil_Temp_C]"
+                      name="Seuil_Temp_C"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[Seuil_CPU]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[Seuil_CPU]"
+                      name="Seuil_CPU"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[Modele]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[Modele]"
+                      name="Modele" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[Role_Serveur]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[Role_Serveur]"
+                      name="Role_Serveur" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[Nb_Coeurs]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[Nb_Coeurs]"
+                      name="Nb_Coeurs" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Serveur.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT_Serveur\DST_Stg_Serveur.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT_Serveur\SRC_Serveur.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Site"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{B4604650-4443-4569-AC6C-D083922BCE3D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Site"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Site\DST_Stg_Site"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="DST_Stg_Site"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[Site]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Site\DST_Stg_Site.Connections[OleDbConnection]"
+                  connectionManagerID="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.DataCenter_Staging]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Site\DST_Stg_Site.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Site\DST_Stg_Site.Inputs[Entrée de destination OLE DB].Columns[SiteID]"
+                      cachedDataType="i4"
+                      cachedName="SiteID"
+                      externalMetadataColumnId="Package\DFT_Site\DST_Stg_Site.Inputs[Entrée de destination OLE DB].ExternalColumns[SiteID]"
+                      lineageId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB].Columns[SiteID]" />
+                    <inputColumn
+                      refId="Package\DFT_Site\DST_Stg_Site.Inputs[Entrée de destination OLE DB].Columns[Nom_Site]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Nom_Site"
+                      externalMetadataColumnId="Package\DFT_Site\DST_Stg_Site.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Site]"
+                      lineageId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB].Columns[Nom_Site]" />
+                    <inputColumn
+                      refId="Package\DFT_Site\DST_Stg_Site.Inputs[Entrée de destination OLE DB].Columns[Ville]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Ville"
+                      externalMetadataColumnId="Package\DFT_Site\DST_Stg_Site.Inputs[Entrée de destination OLE DB].ExternalColumns[Ville]"
+                      lineageId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB].Columns[Ville]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Site\DST_Stg_Site.Inputs[Entrée de destination OLE DB].ExternalColumns[SiteID]"
+                      dataType="i4"
+                      name="SiteID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Site\DST_Stg_Site.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Site]"
+                      dataType="wstr"
+                      length="50"
+                      name="Nom_Site" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Site\DST_Stg_Site.Inputs[Entrée de destination OLE DB].ExternalColumns[Ville]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ville" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Site\DST_Stg_Site.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Site\DST_Stg_Site.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Site\DST_Stg_Site.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Site\DST_Stg_Site.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Site\DST_Stg_Site.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Site\DST_Stg_Site.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Site\SRC_Site"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="SRC_Site"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Site]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Site\SRC_Site.Connections[OleDbConnection]"
+                  connectionManagerID="{D5E7B6B2-014C-4130-938E-E067913F8377}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.DataCenter_OLTP]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB].Columns[SiteID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB].ExternalColumns[SiteID]"
+                      lineageId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB].Columns[SiteID]"
+                      name="SiteID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB].Columns[Nom_Site]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Site]"
+                      length="50"
+                      lineageId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB].Columns[Nom_Site]"
+                      name="Nom_Site"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB].Columns[Ville]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB].ExternalColumns[Ville]"
+                      length="50"
+                      lineageId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB].Columns[Ville]"
+                      name="Ville"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB].ExternalColumns[SiteID]"
+                      dataType="i4"
+                      name="SiteID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Site]"
+                      dataType="wstr"
+                      length="50"
+                      name="Nom_Site" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB].ExternalColumns[Ville]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ville" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Site\SRC_Site.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Site\SRC_Site.Outputs[Sortie d'erreur de source OLE DB].Columns[SiteID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Site\SRC_Site.Outputs[Sortie d'erreur de source OLE DB].Columns[SiteID]"
+                      name="SiteID" />
+                    <outputColumn
+                      refId="Package\DFT_Site\SRC_Site.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Site]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Site\SRC_Site.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Site]"
+                      name="Nom_Site" />
+                    <outputColumn
+                      refId="Package\DFT_Site\SRC_Site.Outputs[Sortie d'erreur de source OLE DB].Columns[Ville]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Site\SRC_Site.Outputs[Sortie d'erreur de source OLE DB].Columns[Ville]"
+                      name="Ville" />
+                    <outputColumn
+                      refId="Package\DFT_Site\SRC_Site.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Site\SRC_Site.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Site\SRC_Site.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Site\SRC_Site.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Site.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT_Site\DST_Stg_Site.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT_Site\SRC_Site.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Fermer_Journal"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{9168649D-9B29-470E-BA65-52C6CD44FCB3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Fermer_Journal"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}"
+          SQLTask:SqlStatementSource="UPDATE etl.Journal_Execution&#xA;SET Date_Fin = SYSDATETIME(), Statut = N'Réussi',&#xA;    Lignes_Extraites = (SELECT COUNT(*) FROM DataCenter_OLTP.dbo.Site)&#xA;      + (SELECT COUNT(*) FROM DataCenter_OLTP.dbo.Salle)&#xA;      + (SELECT COUNT(*) FROM DataCenter_OLTP.dbo.Baie)&#xA;      + (SELECT COUNT(*) FROM DataCenter_OLTP.dbo.Serveur)&#xA;      + (SELECT COUNT(*) FROM DataCenter_OLTP.dbo.Releve),&#xA;    Lignes_Chargees = (SELECT COUNT(*) FROM stg.Site)&#xA;      + (SELECT COUNT(*) FROM stg.Salle) + (SELECT COUNT(*) FROM stg.Baie)&#xA;      + (SELECT COUNT(*) FROM stg.Serveur) + (SELECT COUNT(*) FROM stg.Releve)&#xA;WHERE ExecutionID = (SELECT MAX(ExecutionID) FROM etl.Journal_Execution&#xA;                     WHERE Nom_Traitement = N'Extraction OLTP');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Ouvrir_Journal"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{C9CD46E6-A97D-4BAF-AF8A-0D22A5762391}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Ouvrir_Journal"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}"
+          SQLTask:SqlStatementSource="INSERT INTO etl.Journal_Execution (Nom_Traitement) VALUES (N'Extraction OLTP');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Vider_Staging"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{4A563336-2B08-4C38-9845-8EBBEED4C1E3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Vider_Staging"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.Site;&#xA;TRUNCATE TABLE stg.Salle;&#xA;TRUNCATE TABLE stg.Baie;&#xA;TRUNCATE TABLE stg.Serveur;&#xA;TRUNCATE TABLE stg.Releve;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{F3679A9F-484F-441B-A1D2-89556AF53121}"
+      DTS:From="Package\Vider_Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\DFT_Site" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{D7DA5F6C-D426-491B-A017-7E0C57CA4878}"
+      DTS:From="Package\DFT_Site"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\DFT_Salle" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{97B0A22B-4115-4C02-B168-21F228605E7D}"
+      DTS:From="Package\DFT_Salle"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\DFT_Baie" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{AD6D1E51-85B8-40F8-A2B2-44DC6E0CD0C1}"
+      DTS:From="Package\DFT_Baie"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 3"
+      DTS:To="Package\DFT_Serveur" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{881E972E-F43E-4A18-9BAC-5E98CE572E76}"
+      DTS:From="Package\DFT_Serveur"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 4"
+      DTS:To="Package\DFT_Releve" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{681B030F-15B0-4B9C-A31B-884697C702F6}"
+      DTS:From="Package\Ouvrir_Journal"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 5"
+      DTS:To="Package\Vider_Staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{745D2FB0-4062-47D3-B3F5-6E18194BCC78}"
+      DTS:From="Package\DFT_Releve"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 6"
+      DTS:To="Package\Fermer_Journal" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{7560C6DA-9450-4D5B-8712-548B5B8F3A3E}"
+      DTS:EventID="3211316"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Propriété de propagation de l'événement"
+          DTS:DTSID="{8F573373-8428-4149-B007-7F1427B1418E}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Journal_Echec"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Tâche d'exécution de requêtes SQL"
+          DTS:DTSID="{0BF3725D-431B-457C-BB75-4F35C5EE89E9}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Journal_Echec"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{1EA1CA52-E188-49C4-BD44-1AEDAFF4322C}"
+              SQLTask:SqlStatementSource="UPDATE etl.Journal_Execution&#xA;SET Date_Fin = SYSDATETIME(), Statut = N'Échec'&#xA;WHERE Statut = N'En cours';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="124,42"
+          Id="Package\DFT_Baie"
+          TopLeft="340.333333333333,278" />
+        <NodeLayout
+          Size="135,42"
+          Id="Package\DFT_Releve"
+          TopLeft="329.777777777778,479.111111111111" />
+        <NodeLayout
+          Size="126,42"
+          Id="Package\DFT_Salle"
+          TopLeft="249.777777777778,193.555555555555" />
+        <NodeLayout
+          Size="140,42"
+          Id="Package\DFT_Serveur"
+          TopLeft="338.666666666667,363" />
+        <NodeLayout
+          Size="121.5,42"
+          Id="Package\DFT_Site"
+          TopLeft="111.277777777778,135.888888888889" />
+        <NodeLayout
+          Size="144.5,42"
+          Id="Package\Vider_Staging"
+          TopLeft="12.1111111111112,51.6666666666667" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="84.3611111111112,93.6666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="87.6666666666665,42.2222222222223"
+              Start="0,0"
+              End="87.6666666666665,34.7222222222223">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.1111111111111" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.1111111111111"
+                    Point2="0,21.1111111111111"
+                    Point3="4,21.1111111111111" />
+                  <mssgle:LineSegment
+                    End="83.6666666666665,21.1111111111111" />
+                  <mssgle:CubicBezierSegment
+                    Point1="83.6666666666665,21.1111111111111"
+                    Point2="87.6666666666665,21.1111111111111"
+                    Point3="87.6666666666665,25.1111111111111" />
+                  <mssgle:LineSegment
+                    End="87.6666666666665,34.7222222222223" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="232.777777777778,156.888888888889">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="80.0000000000002,36.6666666666665"
+              Start="0,0"
+              End="80.0000000000002,29.1666666666665">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="76.0000000000002,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="76.0000000000002,0"
+                    Point2="80.0000000000002,0"
+                    Point3="80.0000000000002,4" />
+                  <mssgle:LineSegment
+                    End="80.0000000000002,29.1666666666665" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="312.777777777778,235.555555555555">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="89.5555555555555,42.4444444444445"
+              Start="0,0"
+              End="89.5555555555555,34.9444444444445">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.2222222222223" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.2222222222223"
+                    Point2="0,21.2222222222223"
+                    Point3="4,21.2222222222223" />
+                  <mssgle:LineSegment
+                    End="85.5555555555555,21.2222222222223" />
+                  <mssgle:CubicBezierSegment
+                    Point1="85.5555555555555,21.2222222222223"
+                    Point2="89.5555555555555,21.2222222222223"
+                    Point3="89.5555555555555,25.2222222222223" />
+                  <mssgle:LineSegment
+                    End="89.5555555555555,34.9444444444445" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 3]"
+          TopLeft="405.5,320">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43"
+              Start="0,0"
+              End="0,35.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 4]"
+          TopLeft="408.666666666667,405">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-11.3888888888888,74.1111111111111"
+              Start="0,0"
+              End="-11.3888888888888,66.6111111111111">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.0555555555556" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.0555555555556"
+                    Point2="0,37.0555555555556"
+                    Point3="-4,37.0555555555556" />
+                  <mssgle:LineSegment
+                    End="-7.3888888888888,37.0555555555556" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-7.3888888888888,37.0555555555556"
+                    Point2="-11.3888888888888,37.0555555555556"
+                    Point3="-11.3888888888888,41.0555555555556" />
+                  <mssgle:LineSegment
+                    End="-11.3888888888888,66.6111111111111" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="148,42"
+          Id="Package\Ouvrir_Journal"
+          TopLeft="117.5,0" />
+        <NodeLayout
+          Size="152.5,42"
+          Id="Package\Fermer_Journal"
+          TopLeft="42.7020364415863,502.767418032787" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 5]"
+          TopLeft="117.5,21">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-33.1388888888888,30.6666666666667"
+              Start="0,0"
+              End="-33.1388888888888,23.1666666666667">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-29.1388888888888,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-29.1388888888888,0"
+                    Point2="-33.1388888888888,0"
+                    Point3="-33.1388888888888,4" />
+                  <mssgle:LineSegment
+                    End="-33.1388888888888,23.1666666666667" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 6]"
+          TopLeft="329.777777777778,500.111111111111">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-134.575741336192,23.656306921676"
+              Start="0,0"
+              End="-127.075741336192,23.656306921676">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-63.2878706680958,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-63.2878706680958,0"
+                    Point2="-67.2878706680958,0"
+                    Point3="-67.2878706680958,4" />
+                  <mssgle:LineSegment
+                    End="-67.2878706680958,19.656306921676" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-67.2878706680958,19.656306921676"
+                    Point2="-67.2878706680958,23.656306921676"
+                    Point3="-71.2878706680958,23.656306921676" />
+                  <mssgle:LineSegment
+                    End="-127.075741336192,23.656306921676" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_Baie">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="145.5,42"
+          Id="Package\DFT_Baie\DST_Stg_Baie"
+          TopLeft="319.333333333333,254" />
+        <NodeLayout
+          Size="123.5,42"
+          Id="Package\DFT_Baie\SRC_Baie"
+          TopLeft="337.833333333333,64.3333333333333" />
+        <EdgeLayout
+          Id="Package\DFT_Baie.Paths[Sortie de source OLE DB]"
+          TopLeft="395.833333333333,106.333333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,147.666666666667"
+              Start="0,0"
+              End="0,140.166666666667">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,140.166666666667" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Baie\DST_Stg_Baie">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Baie\SRC_Baie">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT_Releve">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="135,42"
+          Id="Package\DFT_Releve\SRC_Releve"
+          TopLeft="134.2,8.19999999999999" />
+        <NodeLayout
+          Size="135.5,42"
+          Id="Package\DFT_Releve\DST_Releve"
+          TopLeft="132.8,163.2" />
+        <EdgeLayout
+          Id="Package\DFT_Releve.Paths[Sortie de source OLE DB]"
+          TopLeft="201.125,50.2">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,113"
+              Start="0,0"
+              End="0,105.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,105.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Releve\DST_Releve">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Releve\SRC_Releve">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT_Salle">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="126,42"
+          Id="Package\DFT_Salle\SRC_Salle"
+          TopLeft="154.769230769231,31.9384615384616" />
+        <NodeLayout
+          Size="147.5,42"
+          Id="Package\DFT_Salle\DST_Stg_Salle"
+          TopLeft="123.2,168" />
+        <EdgeLayout
+          Id="Package\DFT_Salle.Paths[Sortie de source OLE DB]"
+          TopLeft="217.769230769231,73.9384615384616">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-20.8192307692307,94.0615384615384"
+              Start="0,0"
+              End="-20.8192307692307,86.5615384615384">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.0307692307692" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,43.0307692307692"
+                    Point2="0,47.0307692307692"
+                    Point3="-4,47.0307692307692" />
+                  <mssgle:LineSegment
+                    End="-16.8192307692307,47.0307692307692" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-16.8192307692307,47.0307692307692"
+                    Point2="-20.8192307692307,47.0307692307692"
+                    Point3="-20.8192307692307,51.0307692307692" />
+                  <mssgle:LineSegment
+                    End="-20.8192307692307,86.5615384615384" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Salle\DST_Stg_Salle">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Salle\SRC_Salle">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT_Serveur">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="161.5,42"
+          Id="Package\DFT_Serveur\DST_Stg_Serveur"
+          TopLeft="151.5,221.5" />
+        <NodeLayout
+          Size="140,42"
+          Id="Package\DFT_Serveur\SRC_Serveur"
+          TopLeft="125,56" />
+        <EdgeLayout
+          Id="Package\DFT_Serveur.Paths[Sortie de source OLE DB]"
+          TopLeft="195,98">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="37.25,123.5"
+              Start="0,0"
+              End="37.25,116">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,57.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,57.75"
+                    Point2="0,61.75"
+                    Point3="4,61.75" />
+                  <mssgle:LineSegment
+                    End="33.25,61.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="33.25,61.75"
+                    Point2="37.25,61.75"
+                    Point3="37.25,65.75" />
+                  <mssgle:LineSegment
+                    End="37.25,116" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Serveur\DST_Stg_Serveur">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Serveur\SRC_Serveur">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT_Site">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="121.5,42"
+          Id="Package\DFT_Site\SRC_Site"
+          TopLeft="137,64.5" />
+        <NodeLayout
+          Size="143,42"
+          Id="Package\DFT_Site\DST_Stg_Site"
+          TopLeft="154.5,223.5" />
+        <EdgeLayout
+          Id="Package\DFT_Site.Paths[Sortie de source OLE DB]"
+          TopLeft="197.75,106.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="28.25,117"
+              Start="0,0"
+              End="28.25,109.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,54.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,54.5"
+                    Point2="0,58.5"
+                    Point3="4,58.5" />
+                  <mssgle:LineSegment
+                    End="24.25,58.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="24.25,58.5"
+                    Point2="28.25,58.5"
+                    Point3="28.25,62.5" />
+                  <mssgle:LineSegment
+                    End="28.25,109.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Site\DST_Stg_Site">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Site\SRC_Site">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="146,42"
+          Id="Package.EventHandlers[OnError]\Journal_Echec"
+          TopLeft="25.5692307692308,56.9384615384615" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
