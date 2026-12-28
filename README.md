@@ -1,6 +1,6 @@
 # DataCenter Analytics
 
-**Version de LOUNIS Tassadit**
+
 
 ![SQL Server](https://img.shields.io/badge/SQL_Server-2025-9b2635) ![SSIS](https://img.shields.io/badge/SSIS-ETL-166b64) ![SSAS](https://img.shields.io/badge/SSAS-OLAP-274675) ![Power BI](https://img.shields.io/badge/Power_BI-Rapports-f1c343)
 
